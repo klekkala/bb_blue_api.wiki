@@ -8,9 +8,13 @@ The Robotics Cape supports direct connection of satellite receivers as well as b
 Calling initialize_dsm2() starts a background thread that monitors the UART4 serial channel connected to the 3-pin DSM2 plug. When new data is available, is_new_dsm2_data() will return 1. The data sent by the transmitter is essentially a sequence of pulse widths for each channel in units of microseconds. These widths are available with the get_dsm2_ch_raw() function. The channel argument is an integer from 1 to 9 as we support up to 9-channel radios. It is likely that a normalized value from -1 to 1 corresponding to the range of joystick motion is more useful to you. For this, call get_dsm2_ch_normalized. Note that you may have to run the calibrate_dsm2 example discussed below for these values to be accurate. Finally, get_dsm2_frame_rate will return 11 or 22 to indicate if your transmitter is transmitting at 11ms or 22ms intervals.
 
 `int initialize_dsm2();`
+
 `float get_dsm2_ch_normalized(int channel);`
+
 `int get_dsm2_ch_raw(int channel);`
+
 `int is_new_dsm2_data();`
+
 `int get_dsm2_frame_rate();`
 
 ###Example Program: test_dsm2
@@ -22,23 +26,37 @@ A bare-bones example test_dsm2 is installed with the Robotics Cape installer pac
 Here is the main loop from the test_dsm2 example. This is the basic method you can copy to your own program.
 
 `while(get_state()!=EXITING){`
+
   `if(is_new_dsm2_data()){	`
+
     `printf("\r");// keep printing on same line`
 	
     `// print framerate`
+
     `printf("   %dms    ", get_dsm2_frame_rate());`
 		
     `//print all channels`
+
     `for(i=0;i<RC_CHANNELS;i++){`
+
       `printf("% 0.2f  ", get_dsm2_ch_normalized(i+1));`
+
     `}`
+
     `fflush(stdout);`
+
   `}`
+
   `else{`
+
     `printf("\rNo New Radio Packets ");`
+
   `}`
+
   `fflush(stdout);`
+
   `usleep(25000);`
+
 `}`
 
 ###Example Program: bind_dsm2
