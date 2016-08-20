@@ -13,10 +13,13 @@ Dedicated 16 bit time-base with Period / Frequency control
 
 **Usage**: Unlike the previous eHRPWM kernel driver, this version has gone through significant changes. First of all, the driver present in the /sys/class/pwm is now pwmchip%d, where %d is the subsystem id, which can be 0, 2, 4, 6 and 8. To enable both the pwmn channels in a specific subsystem you need to:
 
-$cd /sys/class/pwm
-$cd pwmchip0
-$echo 0 > export
-$echo 1 > export
+`$cd /sys/class/pwm`
+
+`$cd pwmchip0`
+
+`$echo 0 > export`
+
+`$echo 1 > export`
 
 Voila! you should see 2 PWM channels in the directory of the subsystem. The sysfs entries present are:
 
