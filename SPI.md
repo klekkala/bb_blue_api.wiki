@@ -1,1 +1,1 @@
-#SPI kernel driver
+Wiki for SPI driver
